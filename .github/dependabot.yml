@@ -8,8 +8,21 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # 公開から 7 日たった版だけを取り込む。悪意のある版が公開された直後に、無人でリリースまで進むのを避けるため
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      # 小さい更新は 1 つの PR にまとめ、組み合わせた状態で CI を通す。メジャーの更新は 1 つずつ PR にする
+      gomod-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
