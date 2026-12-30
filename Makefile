@@ -34,10 +34,11 @@ dist:
 	@set -e; for p in $(PLATFORMS); do \
 		os=$${p%/*}; arch=$${p#*/}; out=$(DIST_DIR)/$$os-$$arch; \
 		echo "build $$os/$$arch"; \
-		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build -trimpath -o $$out/$(BINARY) .; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build -trimpath -ldflags "-X main.version=$(TAG)" -o $$out/$(BINARY) .; \
 		cp LICENSE $$out/LICENSE; \
 		tar -czf $(DIST_DIR)/$(BINARY)-$(TAG)-$$os-$$arch.tar.gz -C $$out $(BINARY) LICENSE; \
 	done
+	cd $(DIST_DIR) && shasum -a 256 *.tar.gz > checksums.txt
 
 clean:
 	rm -rf $(BIN_DIR) $(DIST_DIR)

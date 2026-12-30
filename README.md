@@ -26,6 +26,8 @@ macOS の Finder のカラムビューに倣った 3 列の画面を、[lazygit]
 3. macOS では、配布物を公証していないため初回の実行が Gatekeeper に止められる。ターミナルで `xattr -d com.apple.quarantine "$(which lazy-finder)"` を実行し、隔離属性を外す。
 4. `lazy-finder --help` を実行する。
 
+新しい版へ更新するときは `lazy-finder --update` を実行する。今の版は `lazy-finder --version` で分かる。
+
 ### ソースからビルドする
 
 1. Go 1.25 以上をインストールする。
